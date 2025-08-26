@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Job Search Platform</title>
+</head>
+<body>
+  <h1>Job Search Platform</h1>
+  <ul id="jobs"></ul>
+
+  <script>
+    async function loadJobs() {
+      const response = await fetch("http://127.0.0.1:8000/jobs/");
+      const jobs = await response.json();
+      const jobsList = document.getElementById("jobs");
+      jobs.forEach(job => {
+        const li = document.createElement("li");
+        li.textContent = job.title + " @ " + job.company + " (" + job.location + ")";
+        jobsList.appendChild(li);
+      });
+    }
+    loadJobs();
+  </script>
+</body>
+</html>
